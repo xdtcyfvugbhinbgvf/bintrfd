@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Profile — </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <!-- Custom Premium Icons -->
+            <symbol id="icon-pair" viewBox="0 0 24 24">
+                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="icon-time" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" stroke="#64748b" stroke-width="2" fill="none"/>
+                <path d="M12 7v5l3 3" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="icon-acc" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" stroke="#64748b" stroke-width="2" fill="none"/>
+                <circle cx="12" cy="12" r="3" fill="#22c55e"/>
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="icon-up" viewBox="0 0 24 24">
+                <path d="M13 5l7 7-7 7M5 12h16" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-45 12 12)"/>
+            </symbol>
+            <symbol id="icon-down" viewBox="0 0 24 24">
+                <path d="M13 5l7 7-7 7M5 12h16" stroke="#ef4444" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(45 12 12)"/>
+            </symbol>
+            <symbol id="icon-win" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="none" stroke="#22c55e" stroke-width="2" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="icon-lose" viewBox="0 0 24 24">
+                <path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10z" stroke="#ef4444" stroke-width="2" fill="none"/>
+                <path d="M15 9l-6 6M9 9l6 6" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="icon-nav-home" viewBox="0 0 24 24">
+                <rect x="3" y="13" width="4" height="8" rx="1" fill="currentColor"/>
+                <rect x="10" y="8" width="4" height="13" rx="1" fill="currentColor"/>
+                <rect x="17" y="4" width="4" height="17" rx="1" fill="currentColor"/>
+            </symbol>
+            <symbol id="icon-nav-profile" viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
+            </symbol>
+        </defs>
+    </svg>
+    <div class="app-background"></div>
+    <div class="blue-glow-top"></div>
+
+    <header class="header">
+        <div class="top-row">
+            <div class="brand-title">SAVO <span class="highlight">AI</span></div>
+            <!-- User pill removed to avoid duplicate IDs and redundant display on profile page -->
+        </div>
+    </header>
+
+    <div class="main-content" id="profileRoot">
+        <h1 class="page-title" data-i18n="profile_page_title">PROFILE</h1>
+        
+        <!-- User Info Header (Telegram Style) -->
+        <div class="profile-header-tg">
+            <div class="avatar-wrapper">
+                <img src="assets/avatar-placeholder.png" alt="" id="userAvatar" class="user-avatar-large">
+            </div>
+            <div class="user-details-center">
+                <h1 id="profileName" class="user-name-large">Guest</h1>
+                <span id="userSubtitle" class="user-subtitle">@username</span>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-container" style="margin-bottom: 24px; display: flex; gap: 12px;">
+            <div class="info-block" style="flex: 1;">
+                <span class="label" data-i18n="total_signals">Total Signals</span>
+                <span id="totalSignals" class="value" style="font-size: 20px;">0</span>
+            </div>
+            <div class="info-block" style="flex: 1;">
+                <span class="label" data-i18n="win_rate_label">Win Rate</span>
+                <span id="winRate" class="value accent" style="font-size: 20px; color: var(--accent-green);">0%</span>
+            </div>
+        </div>
+
+        <h2 class="section-title" data-i18n="history_title">TRADING HISTORY</h2>
+        
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-period="today" data-i18n="filter_today">Today</button>
+            <button class="filter-tab" data-period="week" data-i18n="filter_week">Week</button>
+            <button class="filter-tab" data-period="month" data-i18n="filter_month">Month</button>
+            <button class="filter-tab" data-period="all" data-i18n="filter_all">All</button>
+        </div>
+
+        <!-- History List (Cards) -->
+        <div id="historyList" class="history-list">
+            <!-- Cards will be injected here by JS -->
+        </div>
+        
+        <!-- Old table removed -->
+    </div>
+
+    <!-- Bottom Nav removed per request or modified? User said remove profile button from bottom. 
+         Since this is the profile page, maybe show Home button? -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <svg class="nav-icon-svg"><use href="#icon-nav-home"></use></svg>
+            <span data-i18n="nav_home">HOME</span>
+        </a>
+        <a href="profile.html" class="nav-item active">
+            <svg class="nav-icon-svg"><use href="#icon-nav-profile"></use></svg>
+            <span data-i18n="nav_profile">PROFILE</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
